@@ -1,0 +1,262 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Share Your Coffee Story</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Main Container Styles */
+        body {
+            background: url("{% static 'images/coffee_bg.jpg' %}") no-repeat center center fixed;
+            background-size: cover;
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            padding: 20px;
+        }
+        
+        .form-container {
+            max-width: 600px;
+            width: 100%;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 16px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        h2 {
+            font-family: 'Playfair Display', serif;
+            color: #4e342e;
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(to right, #6d4c41, #d7ccc8);
+        }
+        
+        /* Form Styles */
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        label {
+            margin-bottom: 8px;
+            color: #5d4037;
+            font-weight: 500;
+        }
+        
+        input, textarea {
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #d7ccc8;
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+        }
+        
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        
+        /* Star Rating Styles */
+        .rating-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .star-rating {
+            display: flex;
+            justify-content: center;
+            gap: 5px;
+        }
+        
+        .star-rating input {
+            display: none;
+        }
+        
+        .star-rating label {
+            font-size: 2rem;
+            color: #d7ccc8;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .star-rating input:checked ~ label,
+        .star-rating label:hover,
+        .star-rating label:hover ~ label {
+            color: #f8d56b;
+        }
+        
+        .star-rating input:checked + label {
+            color: #ffc107;
+        }
+        
+        /* Button Styles */
+        button {
+            padding: 16px;
+            background: linear-gradient(135deg, #6d4c41, #8d6e63);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        button:hover {
+            background: linear-gradient(135deg, #5d4037, #6d4c41);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        /* Back Link */
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #6d4c41;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            text-align: center;
+            width: 100%;
+        }
+        
+        .back-link:hover {
+            color: #3e2723;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h2><i class="fas fa-pen-fancy" style="margin-right: 10px;"></i>Share Your Coffee Story</h2>
+        <form method="post">
+            {% csrf_token %}
+            
+            <div class="form-group">
+                <label for="id_name">Your Name</label>
+                <input type="text" name="name" id="id_name" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="id_email">Email (optional)</label>
+                <input type="email" name="email" id="id_email">
+            </div>
+            
+            <div class="rating-container">
+                <label>Your Rating</label>
+                <div class="star-rating">
+                    <input type="radio" id="star5" name="rating" value="5" />
+                    <label for="star5"><i class="fas fa-star"></i></label>
+                    
+                    <input type="radio" id="star4" name="rating" value="4" />
+                    <label for="star4"><i class="fas fa-star"></i></label>
+                    
+                    <input type="radio" id="star3" name="rating" value="3" />
+                    <label for="star3"><i class="fas fa-star"></i></label>
+                    
+                    <input type="radio" id="star2" name="rating" value="2" />
+                    <label for="star2"><i class="fas fa-star"></i></label>
+                    
+                    <input type="radio" id="star1" name="rating" value="1" required />
+                    <label for="star1"><i class="fas fa-star"></i></label>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="id_message">Your Review</label>
+                <textarea name="message" id="id_message" required></textarea>
+            </div>
+            
+            <button type="submit">
+                <i class="fas fa-paper-plane" style="margin-right: 8px;"></i>Share Your Experience
+            </button>
+        </form>
+        
+        <a href="{% url 'reviews:home' %}" class="back-link">
+            <i class="fas fa-arrow-left" style="margin-right: 5px;"></i>Back to Home
+        </a>
+    </div>
+
+    <script>
+        // Enhance star rating with interactive effects
+        document.querySelectorAll('.star-rating label').forEach(star => {
+            star.addEventListener('click', function() {
+                const ratingInput = document.getElementById(this.htmlFor);
+                ratingInput.checked = true;
+                
+                // Update all stars up to the clicked one
+                const stars = document.querySelectorAll('.star-rating label');
+                const clickedIndex = Array.from(stars).indexOf(this);
+                
+                stars.forEach((s, index) => {
+                    if (index <= clickedIndex) {
+                        s.style.color = '#ffc107';
+                    } else {
+                        s.style.color = '#d7ccc8';
+                    }
+                });
+            });
+            
+            star.addEventListener('mouseover', function() {
+                const stars = document.querySelectorAll('.star-rating label');
+                const hoveredIndex = Array.from(stars).indexOf(this);
+                
+                stars.forEach((s, index) => {
+                    if (index <= hoveredIndex) {
+                        s.style.color = '#f8d56b';
+                    }
+                });
+            });
+            
+            star.addEventListener('mouseout', function() {
+                const checkedInput = document.querySelector('.star-rating input:checked');
+                const stars = document.querySelectorAll('.star-rating label');
+                
+                if (checkedInput) {
+                    const checkedIndex = Array.from(document.querySelectorAll('.star-rating input')).indexOf(checkedInput);
+                    
+                    stars.forEach((s, index) => {
+                        if (index <= checkedIndex) {
+                            s.style.color = '#ffc107';
+                        } else {
+                            s.style.color = '#d7ccc8';
+                        }
+                    });
+                } else {
+                    stars.forEach(s => {
+                        s.style.color = '#d7ccc8';
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

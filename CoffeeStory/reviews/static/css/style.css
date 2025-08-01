@@ -1,0 +1,438 @@
+/* Main Stylesheet - Updated */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500;600&display=swap');
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: url('/static/images/coffee_beans_bg_dark.jpg') no-repeat center center fixed;
+  background-size: cover;
+  color: #f5f5f5;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 900px;
+  margin: 60px auto;
+  padding: 40px;
+  background: rgba(40, 33, 29, 0.9);
+  border-radius: 16px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(5px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  animation: fadeIn 0.8s ease-out;
+}
+
+h1, h2 {
+  font-family: 'Playfair Display', serif;
+  text-align: center;
+  color: #d7ccc8;
+  margin-bottom: 30px;
+  position: relative;
+}
+
+h1 {
+  font-size: 2.8rem;
+  padding-bottom: 15px;
+}
+
+h1:after, h2:after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+  height: 3px;
+  background: linear-gradient(to right, #8d6e63, #d7ccc8);
+}
+
+.button {
+  display: inline-block;
+  padding: 14px 28px;
+  margin: 15px 10px;
+  background: linear-gradient(135deg, #8d6e63, #6d4c41);
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  letter-spacing: 0.5px;
+}
+
+.button:hover {
+  background: linear-gradient(135deg, #6d4c41, #5d4037);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+}
+
+.review-card {
+  padding: 25px;
+  background: rgba(77, 63, 56, 0.7);
+  border-left: 4px solid #8d6e63;
+  margin-bottom: 25px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(2px);
+}
+
+.review-card:hover {
+  transform: translateX(5px);
+  background: rgba(77, 63, 56, 0.9);
+  box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.review-card strong {
+  color: #d7ccc8;
+  font-size: 1.1rem;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.review-card p {
+  color: #efebe9;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.review-date {
+  color: #bcaaa4;
+  font-size: 0.85rem;
+  margin-bottom: 10px;
+  display: block;
+}
+
+.button-container {
+  text-align: center;
+  margin-top: 30px;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+/* Reviews Grid Layout */
+.reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 25px;
+    margin: 30px 0;
+}
+
+.review-card {
+    padding: 25px;
+    background: rgba(77, 63, 56, 0.7);
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(2px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.review-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    background: rgba(77, 63, 56, 0.9);
+}
+
+.reviewer-name {
+    color: #f7c59f;
+    font-size: 1.2rem;
+    text-decoration: none;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.reviewer-name:hover {
+    color: #fff;
+    text-decoration: underline;
+}
+
+.rating {
+    color: #f7c59f;
+    margin: 8px 0;
+}
+
+.filled {
+    color: #ffc107;
+}
+
+.review-excerpt {
+    color: #efebe9;
+    line-height: 1.6;
+    margin: 15px 0;
+}
+
+.review-date {
+    color: #bcaaa4;
+    font-size: 0.85rem;
+}
+
+/* Review Detail Page */
+.review-detail-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 40px;
+    background: rgba(40, 33, 29, 0.9);
+    border-radius: 16px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+}
+
+.review-header {
+    text-align: center;
+    margin-bottom: 30px;
+    border-bottom: 1px solid rgba(247, 197, 159, 0.3);
+    padding-bottom: 20px;
+}
+
+.review-content {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+}
+
+.review-actions {
+    margin-top: 40px;
+    text-align: center;
+}
+/* Review Detail Page Styles */
+.review-detail-container {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.review-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.date {
+    color: #777;
+    font-size: 0.9rem;
+}
+
+.rating {
+    color: #f8d56b;
+    font-size: 1.2rem;
+}
+
+.review-content {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.back-button {
+    display: inline-block;
+    padding: 10px 20px;
+    background: #6d4c41;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+.back-button:hover {
+    background: #5d4037;
+    transform: translateY(-2px);
+}
+/* Main Stylesheet */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500;600&display=swap');
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: #f7f3f0;
+  color: #3e3e3e;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 900px;
+  margin: 60px auto;
+  padding: 40px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 12px 24px rgba(0,0,0,0.1);
+}
+
+h1, h2 {
+  font-family: 'Playfair Display', serif;
+  text-align: center;
+  color: #4e342e;
+  margin-bottom: 30px;
+  position: relative;
+}
+
+h1 {
+  font-size: 2.8rem;
+  padding-bottom: 15px;
+}
+
+h1:after, h2:after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+  height: 3px;
+  background: linear-gradient(to right, #8d6e63, #d7ccc8);
+}
+
+.button {
+  display: inline-block;
+  padding: 14px 28px;
+  margin: 15px 10px;
+  background: #6d4c41;
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.button:hover {
+  background: #5d4037;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Reviews Grid Layout */
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 25px;
+  margin: 30px 0;
+}
+
+.review-card {
+  padding: 25px;
+  background: #fff3e0;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  border-left: 4px solid #6d4c41;
+}
+
+.review-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+.reviewer-name {
+  color: #5d4037;
+  font-size: 1.2rem;
+  text-decoration: none;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.reviewer-name:hover {
+  color: #3e2723;
+  text-decoration: underline;
+}
+
+.rating {
+  color: #f7c59f;
+  margin: 8px 0;
+}
+
+.filled {
+  color: #ffc107;
+}
+
+.review-excerpt {
+  color: #5d4037;
+  line-height: 1.6;
+  margin: 15px 0;
+}
+
+.review-date {
+  color: #8d6e63;
+  font-size: 0.85rem;
+  display: block;
+}
+
+.button-container {
+  text-align: center;
+  margin-top: 30px;
+}
+
+/* Form Container */
+.form-container {
+  max-width: 600px;
+  margin: 60px auto;
+  padding: 40px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+}
+
+/* Review Detail Page */
+.review-detail-container {
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 30px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.review-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #eee;
+}
+
+.date {
+  color: #777;
+  font-size: 0.9rem;
+}
+
+.rating {
+  color: #f8d56b;
+  font-size: 1.2rem;
+}
+
+.review-content {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  margin-bottom: 30px;
+  color: #3e3e3e;
+}
+
+.back-button {
+  display: inline-block;
+  padding: 10px 20px;
+  background: #6d4c41;
+  color: white;
+  text-decoration: none;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+
+.back-button:hover {
+  background: #5d4037;
+  transform: translateY(-2px);
+}
